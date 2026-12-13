@@ -1,85 +1,9 @@
-
 package feature;
 
-import drivers.WebDriverFactory;
-import locators.Login_locators;
-
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
-import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
+import page.LoginPage;
 import org.testng.annotations.Test;
 
-import util.ReadProrerties;
-
-import java.time.Duration;
-
-public class TestLogin extends Login_locators {
-
-    // ===== URLs =====
-
-    private static final String loginURL =
-            "https://www.amazon.eg/ap/signin?openid.pape.max_auth_age=900&openid.return_to=https%3A%2F%2Fwww.amazon.eg%2Fgp%2Fyourstore%2Fhome%3Flanguage%3Den%26path%3D%252Fgp%252Fyourstore%252Fhome%26useRedirectOnSuccess%3D1%26signIn%3D1%26action%3Dsign-out%26ref_%3Dnav_AccountFlyout_top_flyout_signout&language=en&openid.assoc_handle=egflex&openid.mode=checkid_setup&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0";
-
-    // ===== Test Data =====
-
-    private static final String USER_PHONE = "+2001050379254";
-
-    private static final String USER_PASSWORD =
-            ReadProrerties.getProperty("validPass");
-
-    private static final String NowAccount =
-            "emamelsayed56@gmail.com";
-
-    // ===== Variables =====
-
-    WebDriver driver;
-    private WebDriverWait wait;
-
-    // ===== Reusable Methods =====
-
-    private void loginInput(String email) {
-
-        driver.findElement(Email_input).sendKeys(email);
-
-        driver.findElement(login_button).click();
-    }
-
-    private void navigateToPasswordPage() {
-
-        loginInput(USER_PHONE);
-    }
-
-    private void performSuccessfulLogin() {
-
-        navigateToPasswordPage();
-
-        driver.findElement(Password_input)
-                .sendKeys(USER_PASSWORD);
-
-        driver.findElement(Sign_in).click();
-    }
-
-    // ===== Setup =====
-
-    @BeforeMethod
-    public void setUp() {
-
-        driver = WebDriverFactory.initDriver();
-
-        driver.manage().window().maximize();
-
-        wait = new WebDriverWait(
-                driver,
-                Duration.ofSeconds(30)
-        );
-
-        driver.get(loginURL);
-    }
+public class TestLogin extends LoginPage {
 
     // ===== Invalid Test Cases =====
 
@@ -88,64 +12,23 @@ public class TestLogin extends Login_locators {
 
         loginInput("");
 
-        WebElement errorMsg = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        EmptyEmailError
-                )
-        );
-
-        Assert.assertTrue(
-                errorMsg.isDisplayed(),
-                "Error message is not displayed"
-        );
-
-        Assert.assertEquals(
-                errorMsg.getText(),
-                "Enter your mobile number or email",
-                "Error message text is not as expected"
-        );
+        assertTextEquals(wait, EmptyEmailError, EMPTY_EMAIL_MSG);
     }
 
     @Test
     public void verifyLoginWithInvalidEmail() {
 
-        loginInput("emam");
+        loginInput(InvalidEmail);
 
-        WebElement errorMsg = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        InvalidEmailError
-                )
-        );
-
-        Assert.assertTrue(errorMsg.isDisplayed(),
-                "Error message is not displayed");
-
-        Assert.assertEquals(
-                errorMsg.getText(),
-                "Invalid email address",
-                "Error message text is not as expected"
-        );
+        assertTextEquals(wait, InvalidEmailError, INVALID_EMAIL_MSG);
     }
 
     @Test
     public void verifyLoginWithInvalidPhoneNumber() {
 
-        loginInput("11111111111");
+        loginInput(InvalidPhone);
 
-        WebElement errorMsg = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        InvalidPhoneNumberError
-                )
-        );
-
-        Assert.assertTrue(errorMsg.isDisplayed(),
-                "Error message is not displayed");
-
-        Assert.assertEquals(
-                errorMsg.getText(),
-                "Invalid mobile number",
-                "Error message text is not as expected"
-        );
+        assertTextEquals(wait, InvalidPhoneNumberError, INVALID_PHONE_MSG);
     }
 
     @Test
@@ -153,22 +36,7 @@ public class TestLogin extends Login_locators {
 
         loginInput(USER_PHONE + "111111111111111111");
 
-        WebElement errorMsg = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        InvalidPhoneNumberError
-                )
-        );
-
-        Assert.assertTrue(
-                errorMsg.isDisplayed(),
-                "Error message is not displayed"
-        );
-
-        Assert.assertEquals(
-                errorMsg.getText(),
-                "Invalid mobile number",
-                "Error message text is not as expected"
-        );
+        assertTextEquals(wait, InvalidPhoneNumberError, INVALID_PHONE_MSG);
     }
 
     @Test
@@ -176,22 +44,7 @@ public class TestLogin extends Login_locators {
 
         loginInput("011111");
 
-        WebElement errorMsg = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        InvalidPhoneNumberError
-                )
-        );
-
-        Assert.assertTrue(
-                errorMsg.isDisplayed(),
-                "Error message is not displayed"
-        );
-
-        Assert.assertEquals(
-                errorMsg.getText(),
-                "Invalid mobile number",
-                "Error message text is not as expected"
-        );
+        assertTextEquals(wait, InvalidPhoneNumberError, INVALID_PHONE_MSG);
     }
 
     @Test
@@ -199,22 +52,7 @@ public class TestLogin extends Login_locators {
 
         loginInput(NowAccount);
 
-        WebElement passwordLabel = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        UnregisteredEmailError
-                )
-        );
-
-        Assert.assertTrue(
-                passwordLabel.isDisplayed(),
-                "Error message is not displayed"
-        );
-
-        Assert.assertEquals(
-                passwordLabel.getText(),
-                "Looks like you're new to Amazon",
-                "Error message text is not as expected"
-        );
+        assertTextEquals(wait, UnregisteredEmailError, UNREGISTERED_EMAIL_MSG);
     }
 
     @Test
@@ -222,26 +60,11 @@ public class TestLogin extends Login_locators {
 
         navigateToPasswordPage();
 
-        driver.findElement(Password_input).sendKeys("");
+        enterPassword("");
 
-        driver.findElement(Sign_in).click();
+        clickSignIn();
 
-        WebElement errorMsg = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        EmptyPasswordError
-                )
-        );
-
-        Assert.assertTrue(
-                errorMsg.isDisplayed(),
-                "Error message is not displayed"
-        );
-
-        Assert.assertEquals(
-                errorMsg.getText(),
-                "Enter your password",
-                "Error message text is not as expected"
-        );
+        assertTextEquals(wait, EmptyPasswordError, EMPTY_PASSWORD_MSG);
     }
 
     @Test
@@ -249,27 +72,11 @@ public class TestLogin extends Login_locators {
 
         navigateToPasswordPage();
 
-        driver.findElement(Password_input)
-                .sendKeys("123333");
+        enterPassword(invalidPass);
 
-        driver.findElement(Sign_in).click();
+        clickSignIn();
 
-        WebElement errorMsg = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        InvalidPasswordError
-                )
-        );
-
-        Assert.assertTrue(
-                errorMsg.isDisplayed(),
-                "Error message is not displayed"
-        );
-
-        Assert.assertEquals(
-                errorMsg.getText(),
-                "Your password is incorrect",
-                "Error message text is not as expected"
-        );
+        assertTextEquals(wait, InvalidPasswordError, INVALID_PASSWORD_MSG);
     }
 
     // ===== Valid Test Cases =====
@@ -277,47 +84,17 @@ public class TestLogin extends Login_locators {
     @Test
     public void verifyConditionsOfUseLink() {
 
-        driver.findElement(ConditionsOfUseLink).click();
+        clickConditionsOfUseLink();
 
-        WebElement conditionsHeader = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        ConditionsOfUseHeader
-                )
-        );
-
-        Assert.assertTrue(
-                conditionsHeader.isDisplayed(),
-                "Conditions of Use header is not displayed"
-        );
-
-        Assert.assertEquals(
-                conditionsHeader.getText(),
-                "Conditions of Use & Sale",
-                "Conditions of Use header text is not as expected"
-        );
+        assertTextEquals(wait, ConditionsOfUseHeader, CONDITIONS_OF_USE_HEADER);
     }
 
     @Test
     public void verifyPrivacyNoticeLink() {
 
-        driver.findElement(privacyNoticeLink).click();
+        clickPrivacyNoticeLink();
 
-        WebElement privacyHeader = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        privacyNoticeHeader
-                )
-        );
-
-        Assert.assertTrue(
-                privacyHeader.isDisplayed(),
-                "Privacy Notice header is not displayed"
-        );
-
-        Assert.assertEquals(
-                privacyHeader.getText(),
-                "Amazon Privacy Notice",
-                "Privacy Notice header text is not as expected"
-        );
+        assertTextEquals(wait, privacyNoticeHeader, PRIVACY_NOTICE_HEADER);
     }
 
     @Test
@@ -325,68 +102,23 @@ public class TestLogin extends Login_locators {
 
         loginInput(USER_PHONE);
 
-        WebElement passwordLabel = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        PasswordScreen
-                )
-        );
-
-        Assert.assertTrue(
-                passwordLabel.isDisplayed(),
-                "Password label is not displayed"
-        );
-
-        Assert.assertEquals(
-                passwordLabel.getText(),
-                "Password",
-                "Password label text is not as expected"
-        );
+        assertTextEquals(wait, PasswordScreen, PASSWORD_LABEL);
     }
 
     @Test
     public void verifyLoginWithEmailWithSpaces() {
 
-        loginInput("   emam@gmail.com   ");
+        loginInput("   "+EmailCaseSensitivity+"   ");
 
-        WebElement passwordLabel = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        PasswordScreen
-                )
-        );
-
-        Assert.assertTrue(
-                passwordLabel.isDisplayed(),
-                "Password label is not displayed"
-        );
-
-        Assert.assertEquals(
-                passwordLabel.getText(),
-                "Password",
-                "Password label text is not as expected"
-        );
+        assertTextEquals(wait, UnregisteredEmailError, UNREGISTERED_EMAIL_MSG);
     }
 
     @Test
     public void verifyLoginWithEmailCaseSensitivity() {
 
-        loginInput("EMAM@GMAIL.COM");
+        loginInput(EmailCaseSensitivity);
 
-        WebElement passwordLabel = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        PasswordScreen
-                )
-        );
-
-        Assert.assertTrue(
-                passwordLabel.isDisplayed(),
-                "Password label is not displayed"
-        );
-
-        Assert.assertEquals(
-                passwordLabel.getText(),
-                "Password",
-                "Password label text is not as expected"
-        );
+        assertTextEquals(wait, UnregisteredEmailError, UNREGISTERED_EMAIL_MSG);
     }
 
     @Test
@@ -394,24 +126,9 @@ public class TestLogin extends Login_locators {
 
         navigateToPasswordPage();
 
-        driver.findElement(forgotPassword).click();
+        clickForgotPasswordLink();
 
-        WebElement assistanceHeader = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        mPasswordAssistance
-                )
-        );
-
-        Assert.assertTrue(
-                assistanceHeader.isDisplayed(),
-                "Password assistance header is not displayed"
-        );
-
-        Assert.assertEquals(
-                assistanceHeader.getText(),
-                "Password assistance",
-                "Password assistance header text is not as expected"
-        );
+        assertTextEquals(wait, mPasswordAssistance, PASSWORD_ASSISTANCE_HEADER);
     }
 
     @Test
@@ -419,21 +136,7 @@ public class TestLogin extends Login_locators {
 
         performSuccessfulLogin();
 
-        WebElement accountName = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        SuccessfulLogin
-                )
-        );
-
-        Assert.assertTrue(
-                accountName.getText().contains("Hello"),
-                "Hello is not displayed"
-        );
-
-        Assert.assertTrue(
-                accountName.getText().contains("Emam"),
-                "Account name is not displayed"
-        );
+        assertTextContains(wait, SuccessfulLogin, "Hello", "Emam");
     }
 
     @Test
@@ -441,37 +144,10 @@ public class TestLogin extends Login_locators {
 
         performSuccessfulLogin();
 
-        driver.findElement(accountMenu).click();
+        openAccountMenu();
 
-        WebElement signOutBtn = wait.until(
-                ExpectedConditions.elementToBeClickable(signOut)
-        );
+        clickSignOut();
 
-        signOutBtn.click();
-
-        WebElement signInHeader = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        mSignIn
-                )
-        );
-
-        Assert.assertTrue(
-                signInHeader.isDisplayed(),
-                "Sign in header is not displayed"
-        );
-
-        Assert.assertEquals(
-                signInHeader.getText(),
-                "Sign in or create account",
-                "Sign in header text is not as expected"
-        );
-    }
-
-    // ===== Teardown =====
-
-    @AfterMethod(alwaysRun = true)
-    public void closeBrowser() {
-
-        WebDriverFactory.quitDriver();
+        assertTextEquals(wait, mSignIn, SIGN_IN_HEADER);
     }
 }

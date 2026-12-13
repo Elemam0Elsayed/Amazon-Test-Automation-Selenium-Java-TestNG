@@ -1,6 +1,14 @@
 {
+  "validData": {
+    "validNumber": "+201050379254",
+    "validPass": "Emam123$",
+    "NowAccount": "emamelsayed56@gmail.com",
+    "EmailCaseSensitivity": "EMAM@GMAIL.COM"
+  },
+  "invalidData": {
+    "InvalidEmail": "emam",
+    "invalidPass": "6137267",
+    "InvalidPhoneNumber": "22222222"
 
-  "validName":"+2001050379254",
-  "validPass":"Elemam1234"
-
+  }
 }

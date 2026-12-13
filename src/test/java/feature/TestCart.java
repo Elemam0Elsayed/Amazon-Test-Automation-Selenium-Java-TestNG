@@ -4,20 +4,20 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.*;
 import drivers.WebDriverFactory;
+import page.CartPage;
 
 import java.time.Duration;
 import java.util.List;
 import java.util.Set;
 
 
-public class TestCart extends locators.Cart_locators {
+public class TestCart extends CartPage {
 
     // ─── URLs ────────────────────────────────────────────────────────────────
     private static final String CART_URL = "https://www.amazon.eg/-/en/gp/cart/view.html?ref_=nav_cart";

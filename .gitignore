@@ -6,6 +6,8 @@ target/
 // Report
 test-output/
 
+test_data/
+
 ### IntelliJ IDEA ###
 .idea/modules.xml
 .idea/jarRepositories.xml

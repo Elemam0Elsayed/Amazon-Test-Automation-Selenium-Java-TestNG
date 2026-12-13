@@ -1,8 +1,8 @@
-package locators;
+package page;
 
 import org.openqa.selenium.By;
 
-public class Cart_locators {
+public class CartPage {
     // ─── Locators ────────────────────────────────────────────────────────────
 
     public static By emailInput = By.id("ap_email_login");

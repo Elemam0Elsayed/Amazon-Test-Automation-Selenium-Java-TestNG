@@ -1,0 +1,16 @@
+{
+  "validData": {
+    "newEmail": "emamemelsayed@gmail.com",
+    "existingPhone": "+201050379254",
+    "name": "Elemam",
+    "phone": "010000000",
+    "password": "Elemam123"
+  },
+  "invalidData": {
+    "invalidEmail": "emam",
+    "invalidPhone": "0102520",
+    "invalidPhoneFormat": "abcde",
+    "shortPassword": "12",
+    "mismatchPassword": "Elemam321"
+  }
+}

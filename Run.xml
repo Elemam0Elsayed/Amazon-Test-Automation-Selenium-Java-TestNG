@@ -5,6 +5,7 @@
       <classes >
           <class name="feature.TestReg"></class>
           <class name="feature.TestLogin"></class>
+          <class name="feature.TestCart"></class>
 
           
       </classes>
